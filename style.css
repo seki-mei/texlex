@@ -1,0 +1,30 @@
+/* Shared by index.html and address-bar.html: a LaTeX article. Computer Modern (CMU, OFL, fonts/OFL.txt)
+   served with the site so it works offline; subset to Latin, Greek and punctuation (HANDOFF.md).
+   Colour follows the system unless the theme button set data-theme on <html> (theme.js). */
+@font-face{font-family:"CMU Serif";src:url(fonts/cmu-serif-500-roman.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"CMU Serif";src:url(fonts/cmu-serif-500-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"CMU Serif";src:url(fonts/cmu-serif-700-roman.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"CMU Typewriter Text";src:url(fonts/cmu-typewriter-text-500-roman.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#000000,#e6e4de);--soft:light-dark(#555555,#a3a19b);
+  --line:light-dark(#000000,#e6e4de);--hair:light-dark(#d6d6d6,#3a3936);
+  /* hyperref's red */
+  --red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fbeaec,#3a1a1e);
+  --serif:"CMU Serif","Latin Modern Roman","Computer Modern Serif",Georgia,serif;
+  --mono:"CMU Typewriter Text","Latin Modern Mono","Computer Modern Typewriter",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.45 var(--serif);font-kerning:normal;overflow-x:clip}
+code,kbd,.cmd{font-family:var(--mono);font-size:.95em}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* \fbox: thin rule, no rounding */
+.box{border:.6px solid var(--line);background:var(--bg);padding:2px 10px;min-height:40px}
+.box:hover{background:var(--redbg)}
+#theme{position:fixed;top:10px;right:max(2vw,10px);z-index:3;border:0;background:none;padding:6px 8px;font-size:15px;font-style:italic;color:var(--soft)}
+#theme:hover{color:var(--ink)}

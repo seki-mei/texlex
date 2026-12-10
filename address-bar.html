@@ -4,38 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>texlex: search from the address bar</title>
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="search" type="application/opensearchdescription+xml" href="opensearch.xml" title="texlex">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <style>
-/* same paper/ink/proof-red palette and type as index.html */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#111111,#ecebe7);--soft:light-dark(#5d5d58,#a6a59f);--panel:light-dark(#f1f0ec,#1f1f1d);--line:light-dark(#dcdbd5,#34332f);--red:light-dark(#c8102e,#ff5a6e)}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 "STIX Two Text","Noto Serif",Georgia,serif}
-main{max-width:640px;margin:0 auto;padding:32px max(4vw,16px) 48px}
-.back{color:var(--soft);font-size:15px}
-h1{font-size:26px;margin:18px 0 8px;font-weight:600;letter-spacing:-.01em}
-h2{font-size:17px;margin:24px 0 6px;font-weight:600}
-p,li{margin:6px 0}
-ul{padding-left:1.2em}
-.soft{color:var(--soft);font-size:15px}
-code{font-family:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace;font-size:15px}
-kbd{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--panel)}
-.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:6px;padding:10px 12px;margin:10px 0}
+/* an article: \maketitle, numbered \section headings */
+main{max-width:640px;margin:0 auto;padding:max(10vh,48px) max(4vw,16px) 56px}
+h1{font-size:30px;margin:0;font-weight:400;text-align:center;line-height:1.2}
+.date{text-align:center;margin:12px 0 28px}
+h2{font-size:22px;margin:28px 0 6px;font-weight:700;counter-increment:sec}
+h2::before{content:counter(sec);margin-right:1em}
+body{counter-reset:sec}
+p,li{margin:6px 0;text-align:justify;hyphens:auto}
+ul{padding-left:1.4em}
+.url{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1.6px solid var(--line);border-bottom:1.6px solid var(--line);padding:8px 0;margin:14px 0 6px}
 .url code{overflow-wrap:anywhere;flex:1}
-button{font:inherit;cursor:pointer;min-height:40px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px}
-button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.soft{color:var(--soft);font-style:italic;min-height:1.45em}
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="./">← texlex</a>
-  <h1>Search from the address bar</h1>
+  <h1>Searching texlex from the address bar</h1>
+  <p class="date"><a href="./">← back to texlex</a></p>
+  <h2>Setup</h2>
   <p>Add texlex as a search engine with this URL, then type e.g. <kbd>m falsum</kbd> in the address bar.</p>
-  <div class="url"><code id="tpl"></code><button type="button" id="copy">Copy</button></div>
+  <div class="url"><code id="tpl"></code><button class="box" type="button" id="copy">Copy</button></div>
   <p class="soft" id="msg" role="status"></p>
   <h2>Firefox</h2>
   <ul>
@@ -45,6 +42,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   <h2>Keys</h2>
   <p><kbd>↑</kbd> <kbd>↓</kbd> move through results, <kbd>Enter</kbd> copies, <kbd>Esc</kbd> clears. On a phone, tap a result to copy it.</p>
 </main>
+<button id="theme" type="button">night</button>
 <script>
 const tpl = new URL('./', location).href + '?q=%s';
 document.getElementById('tpl').textContent = tpl;
