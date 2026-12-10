@@ -58,8 +58,9 @@ aside{position:sticky;top:80px;border-left:.6px solid var(--line);padding:0 0 0 
 .alts{font-size:16px;color:var(--soft);margin:8px 0 4px}
 /* \subsection*: bold, ragged, no number */
 h2{font-size:19px;margin:16px 0 2px;font-weight:700}
-.tags{text-align:justify;hyphens:auto}
-.tags span:not(:last-child)::after{content:", ";color:var(--ink);font-style:normal}
+/* ragged right, each name with its field kept whole on one line (wraps inside only if wider than the column) */
+.tags span{display:inline-block;margin-right:.4em}
+.tags span:not(:last-child)::after{content:",";color:var(--ink);font-style:normal}
 .tags span em{color:var(--soft)}
 .tags span.hit{color:var(--red)}
 details summary{cursor:pointer;color:var(--red);font-size:16px;margin-top:4px}
@@ -81,7 +82,7 @@ body.home .date{display:block;margin-bottom:22px}
 <body class="home">
 <header><div class="wrap" style="padding-block:0">
   <div class="top"><h1>texlex</h1><p class="date" id="date"></p>
-  <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Symbol name" placeholder="falsum, uptack, coprime…" autofocus></div>
+  <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Symbol name" placeholder="Name a symbol…" autofocus></div>
 </div></header>
 <div class="wrap">
   <div id="intro" class="intro" hidden>
