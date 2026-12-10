@@ -29,7 +29,7 @@ ul{padding-left:1.4em}
 <body>
 <main>
   <h1>Searching texlex from the address bar</h1>
-  <p class="date"><a href="./">← back to texlex</a></p>
+  <p class="date"><a href="./">← back to texlex</a><button id="theme" type="button"></button></p>
   <h2>Setup</h2>
   <p>Add texlex as a search engine with this URL, then type e.g. <kbd>m falsum</kbd> in the address bar.</p>
   <div class="url"><code id="tpl"></code><button class="box" type="button" id="copy">Copy</button></div>
@@ -42,7 +42,6 @@ ul{padding-left:1.4em}
   <h2>Keys</h2>
   <p><kbd>↑</kbd> <kbd>↓</kbd> move through results, <kbd>Enter</kbd> copies, <kbd>Esc</kbd> clears. On a phone, tap a result to copy it.</p>
 </main>
-<button id="theme" type="button">night</button>
 <script>
 const tpl = new URL('./', location).href + '?q=%s';
 document.getElementById('tpl').textContent = tpl;
