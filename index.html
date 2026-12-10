@@ -55,6 +55,7 @@ aside{position:sticky;top:80px;border-left:.6px solid var(--line);padding:0 0 0 
 .ins{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ins .cmd{font-size:22px}
 .copy{font-size:17px}
+#clear{font-size:17px;align-self:center;flex:none}
 .alts{font-size:16px;color:var(--soft);margin:8px 0 4px}
 /* \subsection*: bold, ragged, no number */
 h2{font-size:19px;margin:16px 0 2px;font-weight:700}
@@ -84,7 +85,8 @@ body.home .date{display:block;margin-bottom:22px}
 <body class="home">
 <header><div class="wrap" style="padding-block:0">
   <div class="top"><h1>texlex</h1><p class="date" id="date"></p>
-  <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Symbol name" placeholder="Name a symbol…" autofocus></div>
+  <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Symbol name" placeholder="Name a symbol…" autofocus>
+  <button class="box" id="clear" type="button" hidden>clear</button></div>
 </div></header>
 <div class="wrap">
   <div id="intro" class="intro" hidden>
@@ -126,6 +128,7 @@ function run() {
   const has = !!q.trim();
   history.replaceState(null, '', has ? '?q=' + encodeURIComponent(q.trim()) : location.pathname);
   document.body.classList.toggle('home', !has);
+  $('clear').hidden = !has;
   $('intro').hidden = has;
   $('grid').hidden = !has;
   if (!has) { res = []; return; }
@@ -163,6 +166,8 @@ function show() {
 // \today
 $('date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 $('q').addEventListener('input', run);
+// the tap also counts as touching the page, so focusing here opens the phone keyboard
+$('clear').addEventListener('click', () => { $('q').value = ''; run(); $('q').focus(); });
 $('q').addEventListener('keydown', e => {
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && res.length) {
     e.preventDefault();
