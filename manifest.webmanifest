@@ -1,7 +1,7 @@
 {
   "name": "texlex",
   "short_name": "texlex",
-  "description": "Find the MathJax/LaTeX command for a math symbol by any name you know.",
+  "description": "MathJax/LaTeX symbol search by name",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

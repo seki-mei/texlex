@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>texlex</ShortName>
-  <Description>MathJax/LaTeX symbol search</Description>
+  <Description>MathJax/LaTeX symbol search by name</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Image width="192" height="192" type="image/png">https://seki-mei.github.io/texlex/icon-192.png</Image>
   <Url type="text/html" method="get" template="https://seki-mei.github.io/texlex/?q={searchTerms}"/>
