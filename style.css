@@ -19,8 +19,9 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:19px/1.45 var(--serif);font-kerning:normal;overflow-x:clip}
 code,kbd,.cmd{font-family:var(--mono);font-size:.95em}
-a{color:var(--red);text-decoration:none}
-a:hover{text-decoration:underline}
+/* links: a thin rule under the text, heavier on hover */
+a{color:var(--red);text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:1.5px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* \fbox: thin rule, no rounding */
