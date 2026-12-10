@@ -6269,6 +6269,337 @@
 "wiki": []
 },
 {
+"cp": 8450,
+"ch": "ℂ",
+"cmds": [
+"\\mathbb{C}"
+],
+"names": [
+"double-struck capital c",
+"the set of complex numbers",
+"double-struck c",
+"c, open face c",
+"the field of complex numbers",
+"double struck capital c"
+],
+"llm": [
+{
+"name": "complex numbers",
+"field": "general"
+},
+{
+"name": "complex plane",
+"field": "complex analysis"
+},
+{
+"name": "blackboard bold c",
+"field": "general"
+},
+{
+"name": "blackboard c",
+"field": "general"
+},
+{
+"name": "complex field",
+"field": "algebra"
+},
+{
+"name": "complex number set",
+"field": "general"
+}
+],
+"wiki": [
+"complex number",
+"a+bi",
+"a+ib",
+"applications of complex numbers",
+"c numbers",
+"classification of complex numbers",
+"complex addition",
+"complex arithmetic",
+"complex arithmetic operations",
+"complex division",
+"complex domain",
+"complex number field",
+"complex quantity",
+"complex root",
+"complex roots",
+"complex square",
+"complex value",
+"complex-valued",
+"division of complex numbers",
+"generalization of complex numbers",
+"generalizations of complex numbers",
+"history of complex numbers",
+"imaginary component",
+"imaginary part",
+"imaginary plane",
+"imaginary root",
+"imaginary roots",
+"matrix representation of complex numbers",
+"mod-arg form",
+"multiplication of complex numbers",
+"non real numbers",
+"polar form",
+"principal argument",
+"real and imaginary parts",
+"real part",
+"unit complex number",
+"unit complex numbers",
+"wessel diagram"
+]
+},
+{
+"cp": 8458,
+"ch": "ℊ",
+"cmds": [
+"\\mathscr{g}"
+],
+"names": [
+"script small g",
+"real number symbol",
+"g, script letter g",
+"script g"
+],
+"llm": [
+{
+"name": "curly g",
+"field": "general"
+},
+{
+"name": "cursive g",
+"field": "general"
+},
+{
+"name": "calligraphic g",
+"field": "general"
+},
+{
+"name": "standard gravity",
+"field": "physics"
+}
+],
+"wiki": [
+"gee",
+"golf",
+"letter g",
+"ascii 103",
+"ascii 71",
+"double-storey g",
+"double-story g",
+"loop-tail g",
+"looptail g",
+"open-tail g",
+"opentail g",
+"single-storey g",
+"single-story g"
+]
+},
+{
+"cp": 8459,
+"ch": "ℋ",
+"cmds": [
+"\\mathscr{H}"
+],
+"names": [
+"hamiltonian",
+"script capital h",
+"hamiltonian operator",
+"script h",
+"h hamiltonian",
+"hilbert space",
+"h, script letter h"
+],
+"llm": [
+{
+"name": "curly h",
+"field": "general"
+},
+{
+"name": "cursive h",
+"field": "general"
+},
+{
+"name": "calligraphic h",
+"field": "general"
+},
+{
+"name": "hamiltonian density",
+"field": "physics"
+},
+{
+"name": "hypothesis class",
+"field": "machine learning"
+},
+{
+"name": "hausdorff measure",
+"field": "measure theory"
+},
+{
+"name": "entropy",
+"field": "information theory"
+},
+{
+"name": "hilbert transform",
+"field": "analysis"
+},
+{
+"name": "sheaf cohomology",
+"field": "algebraic geometry"
+},
+{
+"name": "magnetic field strength",
+"field": "physics"
+}
+],
+"wiki": [
+"hamiltonian mechanics",
+"canonical equations",
+"hamilton canonical equations",
+"hamilton equations",
+"hamilton function",
+"hamilton's equations",
+"hamilton's canonical equations",
+"hamilton's equation",
+"hamilton's equations of motion",
+"hamiltonian coordinates",
+"hamiltonian function",
+"hamiltonian dynamics",
+"hamiltonian formalism",
+"hamiltonian of a charged particle",
+"hamiltons equations",
+"sub-riemannian hamiltonian"
+]
+},
+{
+"cp": 8460,
+"ch": "ℌ",
+"cmds": [
+"\\mathfrak{H}"
+],
+"names": [
+"black-letter capital h",
+"hilbert space",
+"black-letter h",
+"h, upper case h",
+"the poincare upper half-plane",
+"gothic capital h"
+],
+"llm": [
+{
+"name": "fraktur h",
+"field": "general"
+},
+{
+"name": "upper half-plane",
+"field": "number theory"
+},
+{
+"name": "hyperbolic plane",
+"field": "geometry"
+},
+{
+"name": "siegel upper half-space",
+"field": "number theory"
+},
+{
+"name": "german h",
+"field": "general"
+},
+{
+"name": "hilbert transform",
+"field": "analysis"
+}
+],
+"wiki": [
+"aitch",
+"hotel",
+"ascii 104",
+"ascii 72",
+"eitch",
+"haitch",
+"heitch",
+"letter h"
+]
+},
+{
+"cp": 8461,
+"ch": "ℍ",
+"cmds": [
+"\\mathbb{H}"
+],
+"names": [
+"double-struck capital h",
+"double-struck h",
+"the ring of quaternions",
+"h, open face h",
+"double struck capital h"
+],
+"llm": [
+{
+"name": "quaternion",
+"field": "algebra"
+},
+{
+"name": "hamiltonian quaternions",
+"field": "algebra"
+},
+{
+"name": "blackboard bold h",
+"field": "general"
+},
+{
+"name": "blackboard h",
+"field": "general"
+},
+{
+"name": "hyperbolic space",
+"field": "geometry"
+},
+{
+"name": "upper half-plane",
+"field": "number theory"
+},
+{
+"name": "quaternion algebra",
+"field": "algebra"
+},
+{
+"name": "heisenberg group",
+"field": "analysis"
+},
+{
+"name": "hypercohomology",
+"field": "algebraic geometry"
+}
+],
+"wiki": [
+"hamilton number",
+"a+ib+jc+kd",
+"elements of quaternions",
+"hamilton product",
+"hamilton quaternions",
+"hamiltonian numbers",
+"matrix representation of quaternions",
+"methods of quaternions",
+"norm of a quaternion",
+"quarterion",
+"quarternion",
+"quarternions",
+"quaternian",
+"quaternians",
+"quaternion conjugate",
+"quaternion norm",
+"quaternion physics",
+"quaternionic",
+"quaternions",
+"quaternions as the even part of cl3,0",
+"scalar quaternion",
+"square roots of quaternions",
+"vector quaternion"
+]
+},
+{
 "cp": 8463,
 "ch": "ℏ",
 "cmds": [
@@ -6335,10 +6666,68 @@
 ]
 },
 {
+"cp": 8464,
+"ch": "ℐ",
+"cmds": [
+"\\mathscr{I}"
+],
+"names": [
+"script capital i",
+"script i",
+"i, script letter i",
+"the geometric imaginary line"
+],
+"llm": [
+{
+"name": "curly i",
+"field": "general"
+},
+{
+"name": "cursive i",
+"field": "general"
+},
+{
+"name": "calligraphic i",
+"field": "general"
+},
+{
+"name": "ideal sheaf",
+"field": "algebraic geometry"
+},
+{
+"name": "fisher information",
+"field": "statistics"
+},
+{
+"name": "scri",
+"field": "general relativity"
+},
+{
+"name": "null infinity",
+"field": "general relativity"
+},
+{
+"name": "index set",
+"field": "general"
+},
+{
+"name": "interpretation",
+"field": "logic"
+}
+],
+"wiki": [
+"ascii 105",
+"ascii 73",
+"letter i",
+"unicode variants of the letter i"
+]
+},
+{
 "cp": 8465,
 "ch": "ℑ",
 "cmds": [
-"\\Im"
+"\\Im",
+"\\mathfrak{I}"
 ],
 "names": [
 "imaginary part",
@@ -6409,10 +6798,91 @@
 ]
 },
 {
+"cp": 8466,
+"ch": "ℒ",
+"cmds": [
+"\\mathscr{L}"
+],
+"names": [
+"lagrangian",
+"script capital l",
+"laplace transform",
+"script l",
+"l lagrangian",
+"l, script letter l"
+],
+"llm": [
+{
+"name": "curly l",
+"field": "general"
+},
+{
+"name": "cursive l",
+"field": "general"
+},
+{
+"name": "calligraphic l",
+"field": "general"
+},
+{
+"name": "lagrangian density",
+"field": "physics"
+},
+{
+"name": "loss function",
+"field": "machine learning"
+},
+{
+"name": "likelihood",
+"field": "statistics"
+},
+{
+"name": "language",
+"field": "logic"
+},
+{
+"name": "line bundle",
+"field": "algebraic geometry"
+},
+{
+"name": "lie derivative",
+"field": "differential geometry"
+},
+{
+"name": "linear operators",
+"field": "functional analysis"
+},
+{
+"name": "luminosity",
+"field": "physics"
+}
+],
+"wiki": [
+"laplace domain",
+"one-sided laplace transform",
+"complex frequency",
+"complex frequency space",
+"fourier-laplace transform",
+"fourier–laplace transform",
+"inverse laplace transform of derivatives",
+"laplace transformation",
+"laplace transformations",
+"laplace transforms",
+"n transform",
+"n-transform",
+"partial fractions in laplace transforms",
+"s domain",
+"s plane",
+"s-domain",
+"s-plane"
+]
+},
+{
 "cp": 8467,
 "ch": "ℓ",
 "cmds": [
-"\\ell"
+"\\ell",
+"\\mathscr{l}"
 ],
 "names": [
 "cursive small l",
@@ -6470,6 +6940,83 @@
 "ascii 108",
 "ascii 76",
 "letter l"
+]
+},
+{
+"cp": 8469,
+"ch": "ℕ",
+"cmds": [
+"\\mathbb{N}"
+],
+"names": [
+"double-struck capital n",
+"natural number",
+"double-struck n",
+"n, open face n",
+"the semi-ring of natural numbers",
+"double struck capital n"
+],
+"llm": [
+{
+"name": "natural numbers",
+"field": "general"
+},
+{
+"name": "naturals",
+"field": "general"
+},
+{
+"name": "blackboard bold n",
+"field": "general"
+},
+{
+"name": "blackboard n",
+"field": "general"
+},
+{
+"name": "nonnegative integers",
+"field": "general"
+},
+{
+"name": "counting numbers",
+"field": "general"
+},
+{
+"name": "positive integers",
+"field": "general"
+},
+{
+"name": "nat",
+"field": "computer science"
+},
+{
+"name": "omega",
+"field": "set theory"
+}
+],
+"wiki": [
+"counting number",
+"consecutive numbers",
+"counting integer",
+"counting integers",
+"natural integer",
+"natural integers",
+"non-negative integer",
+"non-negative integers",
+"nonnegative integer",
+"ottffssent",
+"positive integer",
+"set of natural numbers",
+"unnatural integer",
+"unnatural integers",
+"unnatural number",
+"unnatural numbers",
+"von neumann natural number",
+"von neumann natural numbers",
+"whole integer",
+"whole integers",
+"zermelo ordinal",
+"zermelo ordinals"
 ]
 },
 {
@@ -6551,10 +7098,198 @@
 ]
 },
 {
+"cp": 8473,
+"ch": "ℙ",
+"cmds": [
+"\\mathbb{P}"
+],
+"names": [
+"double-struck capital p",
+"double-struck p",
+"p, open face p",
+"the prime natural numbers",
+"double struck capital p"
+],
+"llm": [
+{
+"name": "probability",
+"field": "probability"
+},
+{
+"name": "probability measure",
+"field": "probability"
+},
+{
+"name": "projective space",
+"field": "algebraic geometry"
+},
+{
+"name": "primes",
+"field": "number theory"
+},
+{
+"name": "prime numbers",
+"field": "number theory"
+},
+{
+"name": "blackboard bold p",
+"field": "general"
+},
+{
+"name": "blackboard p",
+"field": "general"
+},
+{
+"name": "forcing poset",
+"field": "set theory"
+},
+{
+"name": "projectivization",
+"field": "geometry"
+},
+{
+"name": "polynomial space",
+"field": "numerical analysis"
+}
+],
+"wiki": [
+"blackboard bold",
+"double-struck",
+"double struck",
+"doublestruck",
+"blackboard",
+"blackboard bold letters used in mathematics",
+"blackboard-bold",
+"chalkboard bold",
+"double-struck letter",
+"mathbb"
+]
+},
+{
+"cp": 8474,
+"ch": "ℚ",
+"cmds": [
+"\\mathbb{Q}"
+],
+"names": [
+"double-struck capital q",
+"the set of rational numbers",
+"double-struck q",
+"the field of rational numbers",
+"q, open face q",
+"double struck capital q"
+],
+"llm": [
+{
+"name": "rational numbers",
+"field": "general"
+},
+{
+"name": "rationals",
+"field": "general"
+},
+{
+"name": "blackboard bold q",
+"field": "general"
+},
+{
+"name": "blackboard q",
+"field": "general"
+},
+{
+"name": "fractions",
+"field": "general"
+},
+{
+"name": "risk-neutral measure",
+"field": "mathematical finance"
+}
+],
+"wiki": [
+"rational number",
+"field of rational numbers",
+"field of rationals",
+"rational field",
+"rational number field",
+"rational numeral",
+"rational numerals",
+"rationalnumbers",
+"set of rational numbers"
+]
+},
+{
+"cp": 8475,
+"ch": "ℛ",
+"cmds": [
+"\\mathscr{R}"
+],
+"names": [
+"script capital r",
+"riemann integral",
+"script r",
+"r, script letter r",
+"the geometric real line"
+],
+"llm": [
+{
+"name": "curly r",
+"field": "general"
+},
+{
+"name": "cursive r",
+"field": "general"
+},
+{
+"name": "calligraphic r",
+"field": "general"
+},
+{
+"name": "separation vector",
+"field": "physics"
+},
+{
+"name": "reward function",
+"field": "machine learning"
+},
+{
+"name": "relation",
+"field": "logic"
+},
+{
+"name": "rademacher complexity",
+"field": "machine learning"
+},
+{
+"name": "reynolds operator",
+"field": "algebra"
+},
+{
+"name": "range",
+"field": "linear algebra"
+},
+{
+"name": "radon transform",
+"field": "analysis"
+}
+],
+"wiki": [
+"ar",
+"romeo",
+"ascii 114",
+"ascii 82",
+"letter r",
+"littera canina",
+"littera canīna",
+"vox canina",
+"vōx canīna"
+]
+},
+{
 "cp": 8476,
 "ch": "ℜ",
 "cmds": [
-"\\Re"
+"\\Re",
+"\\mathfrak{R}"
 ],
 "names": [
 "real part",
@@ -6623,6 +7358,65 @@
 ]
 },
 {
+"cp": 8477,
+"ch": "ℝ",
+"cmds": [
+"\\mathbb{R}"
+],
+"names": [
+"double-struck capital r",
+"the set of real numbers",
+"double-struck r",
+"the field of real numbers",
+"r, open face r",
+"double struck capital r"
+],
+"llm": [
+{
+"name": "real numbers",
+"field": "general"
+},
+{
+"name": "reals",
+"field": "general"
+},
+{
+"name": "real line",
+"field": "analysis"
+},
+{
+"name": "blackboard bold r",
+"field": "general"
+},
+{
+"name": "blackboard r",
+"field": "general"
+},
+{
+"name": "euclidean space",
+"field": "geometry"
+},
+{
+"name": "real field",
+"field": "algebra"
+}
+],
+"wiki": [
+"real number",
+"axiomatic real number",
+"bounded real-valued data",
+"complete ordered field",
+"field of reals",
+"real",
+"real number system",
+"real number field",
+"reall numbers",
+"set of real numbers",
+"the complete ordered field",
+"the reals"
+]
+},
+{
 "cp": 8482,
 "ch": "™",
 "cmds": [
@@ -6646,6 +7440,77 @@
 "trade mark symbol",
 "trademark sign",
 "™ symbol"
+]
+},
+{
+"cp": 8484,
+"ch": "ℤ",
+"cmds": [
+"\\mathbb{Z}"
+],
+"names": [
+"double-struck capital z",
+"the set of integers",
+"double-struck z",
+"the ring of integers",
+"z, open face z",
+"double struck capital z"
+],
+"llm": [
+{
+"name": "integers",
+"field": "general"
+},
+{
+"name": "whole numbers",
+"field": "general"
+},
+{
+"name": "blackboard bold z",
+"field": "general"
+},
+{
+"name": "blackboard z",
+"field": "general"
+},
+{
+"name": "zahlen",
+"field": "number theory"
+},
+{
+"name": "infinite cyclic group",
+"field": "algebra"
+},
+{
+"name": "integer lattice",
+"field": "geometry"
+},
+{
+"name": "cyclic group",
+"field": "algebra"
+}
+],
+"wiki": [
+"integer",
+"whole number",
+"integer number",
+"integral number",
+"construction of the integers",
+"integar",
+"integer numbers",
+"integer value",
+"integer-valued",
+"integernumbers",
+"intergar",
+"interger",
+"intger",
+"intiger",
+"intigers",
+"negative integer",
+"rational integer",
+"ring of rational integers",
+"set of integers",
+"signed numbers"
 ]
 },
 {
@@ -6774,6 +7639,364 @@
 ]
 },
 {
+"cp": 8488,
+"ch": "ℨ",
+"cmds": [
+"\\mathfrak{Z}"
+],
+"names": [
+"black-letter capital z",
+"black-letter z",
+"z, upper case z",
+"zee transform",
+"gothic capital z"
+],
+"llm": [
+{
+"name": "fraktur z",
+"field": "general"
+},
+{
+"name": "german z",
+"field": "general"
+},
+{
+"name": "z-transform",
+"field": "signal processing"
+},
+{
+"name": "center of the universal enveloping algebra",
+"field": "representation theory"
+},
+{
+"name": "bernstein center",
+"field": "representation theory"
+}
+],
+"wiki": []
+},
+{
+"cp": 8492,
+"ch": "ℬ",
+"cmds": [
+"\\mathscr{B}"
+],
+"names": [
+"bernoulli function",
+"script capital b",
+"script b",
+"b bernoulli function",
+"b, script letter b"
+],
+"llm": [
+{
+"name": "curly b",
+"field": "general"
+},
+{
+"name": "cursive b",
+"field": "general"
+},
+{
+"name": "calligraphic b",
+"field": "general"
+},
+{
+"name": "borel sigma-algebra",
+"field": "measure theory"
+},
+{
+"name": "bounded operators",
+"field": "functional analysis"
+},
+{
+"name": "basis",
+"field": "linear algebra"
+},
+{
+"name": "flag variety",
+"field": "representation theory"
+},
+{
+"name": "borel transform",
+"field": "analysis"
+},
+{
+"name": "branching ratio",
+"field": "physics"
+}
+],
+"wiki": [
+"bloch space",
+"bloch norm"
+]
+},
+{
+"cp": 8493,
+"ch": "ℭ",
+"cmds": [
+"\\mathfrak{C}"
+],
+"names": [
+"black-letter capital c",
+"black-letter c",
+"c, upper case c",
+"the non-associative ring of octonions or cayley numbers",
+"gothic capital c"
+],
+"llm": [
+{
+"name": "fraktur c",
+"field": "general"
+},
+{
+"name": "german c",
+"field": "general"
+},
+{
+"name": "cardinality of the continuum",
+"field": "set theory"
+},
+{
+"name": "continuum",
+"field": "set theory"
+},
+{
+"name": "octonions",
+"field": "algebra"
+},
+{
+"name": "cayley algebra",
+"field": "algebra"
+},
+{
+"name": "category",
+"field": "category theory"
+}
+],
+"wiki": [
+"beth one",
+"beth-one",
+"cardinality of the real numbers",
+"beth 1",
+"beth-1",
+"cardinality of ℝ",
+"cardinality of r",
+"cardinal of the continuum",
+"infinity of the continuum",
+"lebesgue measure argument for uncountability of the reals",
+"power of the continuum",
+"uncountability of the real numbers"
+]
+},
+{
+"cp": 8495,
+"ch": "ℯ",
+"cmds": [
+"\\mathscr{e}"
+],
+"names": [
+"script small e",
+"error",
+"natural exponent",
+"e, script letter e",
+"script e"
+],
+"llm": [
+{
+"name": "curly e",
+"field": "general"
+},
+{
+"name": "cursive e",
+"field": "general"
+},
+{
+"name": "euler's number",
+"field": "general"
+},
+{
+"name": "base of the natural logarithm",
+"field": "general"
+},
+{
+"name": "exponential constant",
+"field": "general"
+},
+{
+"name": "elementary charge",
+"field": "physics"
+}
+],
+"wiki": [
+"napier's constant",
+"euler number",
+"base of natural logarithm",
+"natural logarithm base",
+"number e",
+"e number",
+"e constant",
+"euler constant",
+"constant e",
+"euler's constant",
+"base of natural logarithms",
+"base of natural logaritms",
+"e - base of natural logarithm",
+"e approximations",
+"eulers number",
+"euler’s number",
+"exp",
+"mathematical constant e",
+"napier constant",
+"napierian constant",
+"natural log base"
+]
+},
+{
+"cp": 8496,
+"ch": "ℰ",
+"cmds": [
+"\\mathscr{E}"
+],
+"names": [
+"script capital e",
+"emf",
+"script e",
+"e, script letter e",
+"expectation"
+],
+"llm": [
+{
+"name": "curly e",
+"field": "general"
+},
+{
+"name": "cursive e",
+"field": "general"
+},
+{
+"name": "calligraphic e",
+"field": "general"
+},
+{
+"name": "electromotive force",
+"field": "physics"
+},
+{
+"name": "expected value",
+"field": "probability"
+},
+{
+"name": "energy functional",
+"field": "analysis"
+},
+{
+"name": "vector bundle",
+"field": "algebraic geometry"
+},
+{
+"name": "dirichlet form",
+"field": "probability"
+},
+{
+"name": "event",
+"field": "probability"
+},
+{
+"name": "edge set",
+"field": "graph theory"
+},
+{
+"name": "quantum channel",
+"field": "quantum information"
+}
+],
+"wiki": [
+"effective electromotive force",
+"electro-motive force",
+"electromotance",
+"electromotive",
+"induced emf",
+"source voltage"
+]
+},
+{
+"cp": 8497,
+"ch": "ℱ",
+"cmds": [
+"\\mathscr{F}"
+],
+"names": [
+"script capital f",
+"fourier transform",
+"script f",
+"f, script letter f"
+],
+"llm": [
+{
+"name": "curly f",
+"field": "general"
+},
+{
+"name": "cursive f",
+"field": "general"
+},
+{
+"name": "calligraphic f",
+"field": "general"
+},
+{
+"name": "sheaf",
+"field": "algebraic geometry"
+},
+{
+"name": "sigma-algebra",
+"field": "probability"
+},
+{
+"name": "filtration",
+"field": "probability"
+},
+{
+"name": "family of sets",
+"field": "combinatorics"
+},
+{
+"name": "function class",
+"field": "machine learning"
+},
+{
+"name": "free energy",
+"field": "physics"
+},
+{
+"name": "foliation",
+"field": "differential geometry"
+}
+],
+"wiki": [
+"ctft",
+"continuous fourier transform",
+"continuous-time fourier transform",
+"f-hat",
+"forier transform",
+"fourier transformation",
+"fourier component",
+"fourier components",
+"fourier integral",
+"fourier shift theorem",
+"fourier transform of tempered distributions",
+"fourier transformations",
+"fourier transforms",
+"fourier uncertainty principle",
+"fourier wave analysis",
+"fourrier transform",
+"list of fourier transforms",
+"reality condition",
+"table of fourier transforms"
+]
+},
+{
 "cp": 8498,
 "ch": "Ⅎ",
 "cmds": [
@@ -6804,6 +8027,131 @@
 "claudian letter",
 "half h",
 "reversed c"
+]
+},
+{
+"cp": 8499,
+"ch": "ℳ",
+"cmds": [
+"\\mathscr{M}"
+],
+"names": [
+"physics m-matrix",
+"script capital m",
+"m-matrix",
+"german mark currency symbol",
+"before wwii",
+"script m",
+"m physics m-matrix",
+"mellin transform",
+"m, script letter m"
+],
+"llm": [
+{
+"name": "curly m",
+"field": "general"
+},
+{
+"name": "cursive m",
+"field": "general"
+},
+{
+"name": "calligraphic m",
+"field": "general"
+},
+{
+"name": "scattering amplitude",
+"field": "physics"
+},
+{
+"name": "matrix element",
+"field": "physics"
+},
+{
+"name": "moduli space",
+"field": "algebraic geometry"
+},
+{
+"name": "manifold",
+"field": "geometry"
+},
+{
+"name": "model",
+"field": "logic"
+},
+{
+"name": "set of measures",
+"field": "measure theory"
+},
+{
+"name": "magnetization",
+"field": "physics"
+},
+{
+"name": "chirp mass",
+"field": "astrophysics"
+}
+],
+"wiki": [
+"german mark",
+"coins of the german empire",
+"german goldmark",
+"german gold mark",
+"gold mark",
+"gold marks",
+"mark"
+]
+},
+{
+"cp": 8500,
+"ch": "ℴ",
+"cmds": [
+"\\mathscr{o}"
+],
+"names": [
+"order of",
+"script small o",
+"order",
+"of inferior order to",
+"o, script letter o",
+"script o"
+],
+"llm": [
+{
+"name": "little o",
+"field": "analysis"
+},
+{
+"name": "little-o notation",
+"field": "computer science"
+},
+{
+"name": "small o",
+"field": "general"
+},
+{
+"name": "curly o",
+"field": "general"
+},
+{
+"name": "cursive o",
+"field": "general"
+},
+{
+"name": "landau symbol",
+"field": "analysis"
+},
+{
+"name": "ring of integers",
+"field": "number theory"
+}
+],
+"wiki": [
+"letter 15",
+"oscar",
+"ascii 111",
+"ascii 79",
+"letter o"
 ]
 },
 {
@@ -20471,6 +21819,594 @@
 },
 {
 "name": "bbk",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 119808,
+"ch": "𝐀",
+"cmds": [
+"\\mathbf",
+"\\mathbfup",
+"\\symbf",
+"\\symbfup"
+],
+"names": [
+"bold",
+"bold font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "boldface",
+"field": "general"
+},
+{
+"name": "bold letter",
+"field": "general"
+},
+{
+"name": "vector notation",
+"field": "physics"
+},
+{
+"name": "upright bold",
+"field": "general"
+},
+{
+"name": "bold roman",
+"field": "general"
+},
+{
+"name": "matrix notation",
+"field": "linear algebra"
+}
+],
+"wiki": []
+},
+{
+"cp": 120630,
+"ch": "𝜶",
+"cmds": [
+"\\boldsymbol"
+],
+"names": [
+"bold symbol",
+"bold symbol font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold greek",
+"field": "general"
+},
+{
+"name": "boldface",
+"field": "general"
+},
+{
+"name": "bold math",
+"field": "general"
+},
+{
+"name": "vector notation",
+"field": "physics"
+}
+],
+"wiki": []
+},
+{
+"cp": 120016,
+"ch": "𝓐︀",
+"cmds": [
+"\\mathbfcal",
+"\\symbfcal"
+],
+"names": [
+"bold calligraphic",
+"bold-calligraphic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold cal",
+"field": "general"
+},
+{
+"name": "boldface calligraphic",
+"field": "general"
+},
+{
+"name": "bold curly",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 120172,
+"ch": "𝕬",
+"cmds": [
+"\\mathbffrak",
+"\\symbffrak"
+],
+"names": [
+"bold fraktur",
+"bold-fraktur font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold gothic",
+"field": "general"
+},
+{
+"name": "bold blackletter",
+"field": "general"
+},
+{
+"name": "bold german",
+"field": "general"
+}
+],
+"wiki": [
+"fraktur",
+"latf",
+"fraktur in unicode",
+"fraktur lettering",
+"fraktur typeface",
+"german script",
+"iso 15924:latf",
+"latin",
+"mathfrak"
+]
+},
+{
+"cp": 119912,
+"ch": "𝑨",
+"cmds": [
+"\\mathbfit",
+"\\symbfit"
+],
+"names": [
+"bold italic",
+"bold-italic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "boldface italic",
+"field": "general"
+},
+{
+"name": "slanted bold",
+"field": "general"
+},
+{
+"name": "tensor notation",
+"field": "physics"
+},
+{
+"name": "vector notation",
+"field": "physics"
+}
+],
+"wiki": []
+},
+{
+"cp": 120276,
+"ch": "𝗔",
+"cmds": [
+"\\mathbfsf",
+"\\mathbfsfup",
+"\\symbfsf",
+"\\symbfsfup"
+],
+"names": [
+"bold sans serif",
+"bold-sans-serif font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold sans",
+"field": "general"
+},
+{
+"name": "boldface sans serif",
+"field": "general"
+},
+{
+"name": "tensor notation",
+"field": "physics"
+}
+],
+"wiki": []
+},
+{
+"cp": 120016,
+"ch": "𝓐",
+"cmds": [
+"\\mathbfscr",
+"\\symbfscr"
+],
+"names": [
+"bold script",
+"bold-script font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold cursive",
+"field": "general"
+},
+{
+"name": "bold curly",
+"field": "general"
+},
+{
+"name": "boldface script",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 119964,
+"ch": "𝒜︀",
+"cmds": [
+"\\mathcal",
+"\\symcal"
+],
+"names": [
+"calligraphic",
+"calligraphic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "cal",
+"field": "general"
+},
+{
+"name": "curly letters",
+"field": "general"
+},
+{
+"name": "cursive",
+"field": "general"
+},
+{
+"name": "fancy letters",
+"field": "general"
+},
+{
+"name": "chancery",
+"field": "typography"
+}
+],
+"wiki": []
+},
+{
+"cp": 120120,
+"ch": "𝔸",
+"cmds": [
+"\\mathbb",
+"\\Bbb",
+"\\symbb"
+],
+"names": [
+"double struck",
+"double-struck font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "blackboard bold",
+"field": "general"
+},
+{
+"name": "blackboard",
+"field": "general"
+},
+{
+"name": "open face",
+"field": "typography"
+},
+{
+"name": "hollow letters",
+"field": "general"
+},
+{
+"name": "outline letters",
+"field": "general"
+},
+{
+"name": "number set letters",
+"field": "general"
+}
+],
+"wiki": [
+"double-struck",
+"doublestruck",
+"blackboard bold letters used in mathematics",
+"blackboard-bold",
+"chalkboard bold",
+"double-struck letter",
+"mathbb"
+]
+},
+{
+"cp": 120068,
+"ch": "𝔄",
+"cmds": [
+"\\mathfrak",
+"\\symfrak"
+],
+"names": [
+"fraktur",
+"fraktur font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "gothic",
+"field": "general"
+},
+{
+"name": "blackletter",
+"field": "general"
+},
+{
+"name": "german letters",
+"field": "general"
+},
+{
+"name": "old german",
+"field": "general"
+},
+{
+"name": "lie algebra letters",
+"field": "algebra"
+}
+],
+"wiki": [
+"latf",
+"fraktur in unicode",
+"fraktur lettering",
+"fraktur typeface",
+"german script",
+"iso 15924:latf",
+"latin",
+"mathfrak"
+]
+},
+{
+"cp": 119860,
+"ch": "𝐴",
+"cmds": [
+"\\mathit",
+"\\symit"
+],
+"names": [
+"italic",
+"italic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "italics",
+"field": "general"
+},
+{
+"name": "slanted",
+"field": "general"
+},
+{
+"name": "math italic",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 120432,
+"ch": "𝙰",
+"cmds": [
+"\\mathtt",
+"\\symtt"
+],
+"names": [
+"monospace",
+"monospace font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "typewriter",
+"field": "general"
+},
+{
+"name": "teletype",
+"field": "general"
+},
+{
+"name": "code font",
+"field": "computer science"
+},
+{
+"name": "fixed width",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 65,
+"ch": "A",
+"cmds": [
+"\\mathrm",
+"\\mathup",
+"\\symrm",
+"\\symup"
+],
+"names": [
+"normal",
+"normal font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "roman",
+"field": "general"
+},
+{
+"name": "upright",
+"field": "general"
+},
+{
+"name": "non-italic",
+"field": "general"
+},
+{
+"name": "serif",
+"field": "typography"
+}
+],
+"wiki": [
+"ey",
+"alfa",
+"alpha",
+"ascii 65",
+"ascii 97",
+"double-storey a",
+"double-story a",
+"letter a",
+"lettera",
+"lowercase a",
+"single-storey a",
+"the letter a"
+]
+},
+{
+"cp": 120224,
+"ch": "𝖠",
+"cmds": [
+"\\mathsf",
+"\\mathsfup",
+"\\symsf",
+"\\symsfup"
+],
+"names": [
+"sans serif",
+"sans-serif font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "sans",
+"field": "general"
+},
+{
+"name": "without serifs",
+"field": "typography"
+},
+{
+"name": "gothic sans",
+"field": "typography"
+},
+{
+"name": "category name font",
+"field": "category theory"
+},
+{
+"name": "complexity class font",
+"field": "computer science"
+}
+],
+"wiki": []
+},
+{
+"cp": 120380,
+"ch": "𝘼",
+"cmds": [
+"\\mathbfsfit",
+"\\symbfsfit"
+],
+"names": [
+"sans serif bold italic",
+"sans-serif-bold-italic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "bold italic sans",
+"field": "general"
+},
+{
+"name": "bold slanted sans serif",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 120328,
+"ch": "𝘈",
+"cmds": [
+"\\mathsfit",
+"\\symsfit"
+],
+"names": [
+"sans serif italic",
+"sans-serif-italic font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "italic sans",
+"field": "general"
+},
+{
+"name": "slanted sans serif",
+"field": "general"
+}
+],
+"wiki": []
+},
+{
+"cp": 119964,
+"ch": "𝒜",
+"cmds": [
+"\\mathscr",
+"\\symscr"
+],
+"names": [
+"script",
+"script font"
+],
+"kind": "font",
+"llm": [
+{
+"name": "cursive",
+"field": "general"
+},
+{
+"name": "curly letters",
+"field": "general"
+},
+{
+"name": "fancy letters",
+"field": "general"
+},
+{
+"name": "handwriting",
+"field": "general"
+},
+{
+"name": "calligraphic",
 "field": "general"
 }
 ],

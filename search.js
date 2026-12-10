@@ -7,6 +7,8 @@
 //   100  compact(q) == compact(name)                 "uptack" == "up tack", "forall" == "for all"
 //    85  compact(name) starts with compact(q)         as-you-type: "emptys" -> "empty set"
 //  ≤70  every token matches a word of the name: exact word 1, word prefix 0.85 ("absurd" -> "absurdity"),
+//        typo of a word 0.7 (query words of >= 5 letters that match nothing: edit distance 1, 2 from
+//        8 letters, swaps count 1, also against word prefixes while typing: "caligraphic" -> calligraphic),
 //        word of the name's field 0.6, word of any field of the row 0.5 ("perpendicular geometry"),
 //        substring of the name 0.4 (tokens >= 4 chars only); score = 70 * mean.
 //        A token matching nothing -> the name does not match.
@@ -28,8 +30,35 @@ const compact = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
 const words = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
 const W = { cmd: 1.0, official: 1.0, llm: 0.85, wiki: 0.7 };
 
+// optimal string alignment distance (adjacent swaps count 1), stops early above max
+function osa(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = [], p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c.push(v); lo = Math.min(lo, v);
+    }
+    if (lo > max) return max + 1;
+    p2 = p; p = c;
+  }
+  return p[b.length];
+}
+
+// words the query token probably meant, if it matches no word exactly or as a prefix
+function typoWords(vocab, t) {
+  if (t.length < 5) return null;
+  for (const w of vocab) if (w.startsWith(t)) return null;
+  const max = t.length >= 8 ? 2 : 1, hits = new Set();
+  for (const w of vocab)
+    if (osa(t, w, max) <= max || (w.length > t.length && osa(t, w.slice(0, t.length), 1) <= 1)) hits.add(w);
+  return hits.size ? hits : null;
+}
+
 export function buildIndex(rows) {
-  return rows.map(r => {
+  const index = rows.map(r => {
     const names = [];
     const add = (text, src, field, pos) => {
       const ws = words(text);
@@ -43,9 +72,11 @@ export function buildIndex(rows) {
     const rowFields = [...new Set(names.flatMap(n => n.fws))];
     return { row: r, names, prior, rowFields };
   });
+  index.vocab = [...new Set(index.flatMap(e => e.names.flatMap(n => n.ws)))];
+  return index;
 }
 
-function scoreName(n, qc, qt, rowFields) {
+function scoreName(n, qc, qt, rowFields, typos) {
   let s;
   if (n.c === qc) s = 100;
   else if (qc.length >= 2 && n.c.startsWith(qc)) s = 85;
@@ -55,6 +86,7 @@ function scoreName(n, qc, qt, rowFields) {
       let c = 0;
       if (n.ws.includes(t)) c = 1;
       else if (t.length >= 2 && n.ws.some(w => w.startsWith(t))) c = 0.85;
+      else if (typos[t] && n.ws.some(w => typos[t].has(w))) c = 0.7;
       else if (t.length >= 3 && n.fws.some(w => w.startsWith(t))) c = 0.6;
       else if (t.length >= 3 && qt.length > 1 && rowFields.some(w => w.startsWith(t))) c = 0.5;
       else if (t.length >= 4 && n.c.includes(t)) c = 0.4;
@@ -76,12 +108,14 @@ export function search(index, query, limit = 50) {
   const q = query.trim().replace(/^\\/, '');
   const qc = compact(q), qt = words(q);
   if (!qc) return [];
+  const typos = {};
+  for (const t of qt) typos[t] = index.vocab ? typoWords(index.vocab, t) : null;
   const out = [];
   for (const e of index) {
     let best = 0, match = null;
     const scored = [];
     for (const n of e.names) {
-      const s = scoreName(n, qc, qt, e.rowFields);
+      const s = scoreName(n, qc, qt, e.rowFields, typos);
       if (s > 0) scored.push([n, s]);
       if (s > best) { best = s; match = n; }
     }

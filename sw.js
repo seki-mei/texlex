@@ -1,6 +1,6 @@
-// Offline cache. 69a756427336 is replaced by the build with a hash of the site's files, so every
+// Offline cache. c1fa933c245a is replaced by the build with a hash of the site's files, so every
 // new build installs a fresh cache and drops the old one.
-const CACHE = 'texlex-69a756427336';
+const CACHE = 'texlex-c1fa933c245a';
 const FILES = ['./', 'index.html', 'search.js', 'mathsym.json', 'glyphs.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
