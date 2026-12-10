@@ -17,7 +17,7 @@
    PICTURE the live result list, each symbol drawn as MathJax draws it (pre-rendered SVG)
    COLOUR paper white, ink black, concrete grey panels, proof red for selection and matches
    TYPE system serif for names, system mono for commands: nothing loaded from outside, so it works offline
-   LAYOUT empty query: title and search box centred, example chips below; with a query: search bar on top,
+   LAYOUT empty query: title and search box centred, address-bar link below; with a query: search bar on top,
           results left, detail right; phone: one column, results first */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#111111,#ecebe7);--soft:light-dark(#5d5d58,#a6a59f);--panel:light-dark(#f1f0ec,#1f1f1d);--line:light-dark(#dcdbd5,#34332f);--red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fdecee,#3a1519)}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ aside{position:sticky;top:84px;background:var(--panel);border-radius:8px;padding
 .ins .cmd{font-size:20px}
 button{font:inherit;cursor:pointer}
 .copy{font-size:15px;min-height:44px;padding:6px 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg)}
-.copy:focus-visible,.chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .alts{font-size:14px;color:var(--soft);margin:8px 0 10px}
 h2{font-size:16px;margin:14px 0 6px;font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -57,15 +57,13 @@ h2{font-size:16px;margin:14px 0 6px;font-weight:600}
 .tags span em{font-style:normal;color:var(--soft);font-size:13px}
 .tags span.hit{border-color:var(--red);color:var(--red)}
 details summary{cursor:pointer;color:var(--soft);font-size:15px;margin-top:8px}
-/* home (empty query): title and search box in the middle, example chips under it */
+/* home (empty query): title and search box in the middle */
 body.home header{position:static;border-bottom:0;padding-top:max(24vh,32px)}
 body.home .top{flex-direction:column;align-items:stretch;max-width:640px;margin:0 auto;gap:18px}
 body.home h1{text-align:center;font-size:34px}
 .intro{max-width:640px;margin:0 auto}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 28px}
-.more{text-align:center;font-size:15px}
+.more{text-align:center;font-size:15px;margin:28px 0}
 .more a{color:var(--soft)}
-.chips button{font-size:15px;min-height:40px;padding:4px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px}
 .soft{color:var(--soft);font-size:15px}
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .15s}
 #toast.show{opacity:1}
@@ -81,7 +79,6 @@ body.home h1{text-align:center;font-size:34px}
 </div></header>
 <div class="wrap">
   <div id="intro" class="intro" hidden>
-    <div class="chips" id="chips"></div>
     <p class="more"><a href="address-bar.html">Search from the address bar</a></p>
   </div>
   <div class="grid" id="grid">
@@ -98,7 +95,6 @@ import { buildIndex, search } from './search.js';
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const EXAMPLES = ['falsum', 'uptack', 'coprime', 'not', 'iff', 'hbar', 'blackboard bold', 'caligraphic', 'reals', 'perpendicular geometry', 'direct sum', 'golden ratio'];
 const SRC = { cmd: 'command', official: 'official', llm: 'LLM', wiki: 'Wikipedia' };
 let idx = [], glyphs = {}, res = [], sel = 0, toastT;
 
@@ -171,8 +167,6 @@ $('list').addEventListener('click', e => {
   const li = e.target.closest('li[data-i]'); if (!li) return;
   sel = +li.dataset.i; show(); copyText(res[sel].cmd);
 });
-$('chips').innerHTML = EXAMPLES.map(e => `<button type="button" data-q="${esc(e)}">${esc(e)}</button>`).join('');
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.dataset.q; run(); $('q').focus(); } });
 // phones open the keyboard only for focus that follows a tap on the page, so on the home screen
 // a tap anywhere that is not a control focuses the search box
 document.addEventListener('click', e => {
