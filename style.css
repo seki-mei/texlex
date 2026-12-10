@@ -29,4 +29,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box:hover{background:var(--redbg)}
 /* day/night: an inline symbol beside a link, not a fixed corner button */
 #theme{border:0;background:none;padding:8px 4px;margin:-8px 0 -8px .6em;font:inherit;font-family:var(--mono);font-size:.95em;color:var(--soft)}
-#theme:hover{color:var(--ink)}
+/* no colour change on hover: on a phone the hover sticks after the tap, leaving it darker than the link */
+@media(hover:hover){#theme:hover{text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:.2em}}
