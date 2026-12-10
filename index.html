@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>texlex</title>
+<meta name="description" content="Find the MathJax/LaTeX command for a math symbol by any name you know: falsum, uptack, coprime, direct sum.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="search" type="application/opensearchdescription+xml" href="opensearch.xml" title="texlex">
+<style>
+/* VOICE work tool, quiet and exact; opens in a browser tab or as an installed app
+   IDEA a typesetter's proof sheet: specimens on white, proofreader's red marks the pick
+   PICTURE the live result list, each symbol drawn as MathJax draws it (pre-rendered SVG)
+   COLOUR paper white, ink black, concrete grey panels, proof red for selection and matches
+   TYPE system serif for names, system mono for commands: nothing loaded from outside, so it works offline
+   LAYOUT search bar on top; results left, detail right; phone: one column, results first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#111111,#ecebe7);--soft:light-dark(#5d5d58,#a6a59f);--panel:light-dark(#f1f0ec,#1f1f1d);--line:light-dark(#dcdbd5,#34332f);--red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fdecee,#3a1519)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "STIX Two Text","Noto Serif",Georgia,serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 40px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px}
+h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+#q{flex:1;width:100%;font:inherit;font-size:20px;padding:10px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:3px solid var(--red);outline-offset:2px}
+code,.cmd{font-family:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.meta{color:var(--soft);font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+li:hover{background:var(--panel)}
+li.on{background:var(--redbg);box-shadow:inset 3px 0 0 var(--red)}
+.g{font-size:28px;line-height:1;min-height:40px;display:grid;place-items:center;overflow:hidden}
+.g svg{max-width:52px;height:auto;min-height:.9em}
+.why{font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.why b{color:var(--red);font-weight:600}
+.src{font-size:13px;color:var(--soft);text-align:right}
+aside{position:sticky;top:84px;background:var(--panel);border-radius:8px;padding:20px}
+.big{font-size:64px;line-height:1;min-height:110px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.big svg{max-width:90%;height:auto;min-height:.9em}
+.ins{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ins .cmd{font-size:20px}
+button{font:inherit;cursor:pointer}
+.copy{font-size:15px;min-height:44px;padding:6px 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg)}
+.copy:focus-visible,.chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.alts{font-size:14px;color:var(--soft);margin:8px 0 10px}
+h2{font-size:16px;margin:14px 0 6px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.tags span em{font-style:normal;color:var(--soft);font-size:13px}
+.tags span.hit{border-color:var(--red);color:var(--red)}
+details summary{cursor:pointer;color:var(--soft);font-size:15px;margin-top:8px}
+.intro{max-width:68ch}
+.intro p{margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chips button{font-size:15px;min-height:40px;padding:4px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:6px;padding:10px 12px}
+.url code{overflow-wrap:anywhere;flex:1}
+.url button{min-height:40px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px}
+.soft{color:var(--soft);font-size:15px}
+kbd{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--panel)}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static}h1{font-size:18px}}
+@media(max-width:420px){li{grid-template-columns:44px minmax(0,1fr)}.src{grid-column:2;text-align:left}.big{font-size:52px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-block:0">
+  <div class="top"><h1>texlex</h1>
+  <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Symbol name" placeholder="falsum, uptack, coprime…" autofocus></div>
+</div></header>
+<div class="wrap">
+  <div id="intro" class="intro" hidden>
+    <p>Type what you call a symbol: a formal name, an informal one or a field's term. Every command works in MathJax (Obsidian, Anki). <kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> copies; on a phone, tap a result to copy it.</p>
+    <div class="chips" id="chips"></div>
+    <h2>Use it from the address bar</h2>
+    <p class="soft">Add this as a search engine (Firefox: keyword bookmark or Settings → Search → Add; Firefox Android: Settings → Search → Add search engine). Then type e.g. <kbd>m falsum</kbd> in the address bar.</p>
+    <div class="url"><code id="tpl"></code><button type="button" id="copytpl">Copy</button></div>
+  </div>
+  <div class="grid" id="grid">
+    <section>
+      <p class="meta"><span id="count">Loading…</span><span id="off"></span></p>
+      <ol id="list" aria-label="Results"></ol>
+    </section>
+    <aside id="detail" aria-live="polite" hidden></aside>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script type="module">
+import { buildIndex, search } from './search.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const EXAMPLES = ['falsum', 'uptack', 'coprime', 'not', 'iff', 'hbar', 'emptys', 'perpendicular geometry', 'direct sum', 'golden ratio', 'qed', 'maps to'];
+const SRC = { cmd: 'command', official: 'official', llm: 'LLM', wiki: 'Wikipedia' };
+let idx = [], glyphs = {}, res = [], sel = 0, toastT;
+const base = location.origin + location.pathname;
+$('tpl').textContent = base + '?q=%s';
+
+// glyph: pre-rendered MathJax SVG (built by glyphs.cjs, our own file), else the Unicode char
+const glyph = (cmd, ch) => glyphs[cmd]?.[0] || esc(ch.trim() ? ch : '␣');
+const fieldOf = r => r.src === 'llm' ? (r.row.llm.find(a => a.name === r.match) || {}).field : null;
+
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 1600);
+}
+async function copyText(t, label) {
+  try { await navigator.clipboard.writeText(t); toast('Copied ' + (label || t)); return true; }
+  catch { toast('Copy was blocked: select the text instead'); return false; }
+}
+
+function run() {
+  const q = $('q').value;
+  const has = !!q.trim();
+  history.replaceState(null, '', has ? '?q=' + encodeURIComponent(q.trim()) : location.pathname);
+  $('intro').hidden = has;
+  $('grid').hidden = !has;
+  if (!has) { res = []; return; }
+  res = search(idx, q, 30);
+  sel = 0;
+  $('count').textContent = `${res.length} result${res.length === 1 ? '' : 's'}`;
+  $('list').innerHTML = res.length ? res.map((r, i) => {
+    const f = fieldOf(r);
+    return `<li data-i="${i}" role="option">
+      <div class="g">${glyph(r.cmd, r.row.ch)}</div>
+      <div><div class="cmd">${esc(r.cmd)}</div><div class="why">${esc(r.row.names[0] || '')}${r.match !== r.row.names[0] ? ` · matched <b>${esc(r.match)}</b>` : ''}</div></div>
+      <div class="src">${esc(SRC[r.src])}${f ? '<br>' + esc(f) : ''}</div></li>`;
+  }).join('') : `<li style="display:block;cursor:default" class="soft">No symbol has a name like that.</li>`;
+  show();
+}
+
+function show() {
+  document.querySelectorAll('#list li[data-i]').forEach(li => { const on = +li.dataset.i === sel; li.classList.toggle('on', on); li.setAttribute('aria-selected', on); });
+  const r = res[sel];
+  if (!r) { $('detail').hidden = true; return; }
+  $('detail').hidden = false;
+  const row = r.row, hit = n => n === r.match ? ' class="hit"' : '';
+  const tags = a => a.map(n => `<span${hit(n)}>${esc(n)}</span>`).join('');
+  const wiki = row.wiki || [], llm = row.llm || [];
+  $('detail').innerHTML = `
+    <div class="big">${glyph(r.cmd, row.ch)}</div>
+    <div class="ins"><span class="cmd">${esc(r.cmd)}</span><button class="copy" id="copy" type="button">Copy</button></div>
+    <p class="alts">${esc(row.ch.trim() ? row.ch : ' ')} U+${row.cp.toString(16).toUpperCase().padStart(4, '0')}${glyphs[r.cmd] && glyphs[r.cmd][1] !== r.cmd ? ' · shown as ' + esc(glyphs[r.cmd][1]) : ''}${row.cmds.length > 1 ? ' · also ' + row.cmds.filter(c => c !== r.cmd).map(esc).join(', ') : ''}</p>
+    <h2>Official names</h2><div class="tags">${tags(row.names.slice(0, 12))}</div>
+    ${llm.length ? `<h2>Other names, by field</h2><div class="tags">${llm.map(a => `<span${hit(a.name)}>${esc(a.name)} <em>${esc(a.field)}</em></span>`).join('')}</div>` : ''}
+    ${wiki.length ? `<h2>Wikipedia and Wikidata</h2><div class="tags">${tags(wiki.slice(0, 12))}</div>${wiki.length > 12 ? `<details><summary>${wiki.length - 12} more</summary><div class="tags">${tags(wiki.slice(12))}</div></details>` : ''}` : ''}`;
+  $('copy').addEventListener('click', () => copyText(r.cmd));
+}
+
+$('q').addEventListener('input', run);
+$('q').addEventListener('keydown', e => {
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && res.length) {
+    e.preventDefault();
+    sel = (sel + (e.key === 'ArrowDown' ? 1 : res.length - 1)) % res.length;
+    show();
+    document.querySelector('#list li.on')?.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (res[sel]) copyText(res[sel].cmd);
+  } else if (e.key === 'Escape') { $('q').value = ''; run(); }
+});
+// one tap copies (the phone flow); it also selects, so the detail shows what was copied
+$('list').addEventListener('click', e => {
+  const li = e.target.closest('li[data-i]'); if (!li) return;
+  sel = +li.dataset.i; show(); copyText(res[sel].cmd);
+});
+$('chips').innerHTML = EXAMPLES.map(e => `<button type="button" data-q="${esc(e)}">${esc(e)}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.dataset.q; run(); $('q').focus(); } });
+$('copytpl').addEventListener('click', () => copyText($('tpl').textContent, 'search URL'));
+addEventListener('offline', () => { $('off').textContent = 'offline'; });
+addEventListener('online', () => { $('off').textContent = ''; });
+
+Promise.all(['./mathsym.json', './glyphs.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })))
+  .then(([rows, g]) => {
+    idx = buildIndex(rows); glyphs = g;
+    $('q').value = new URLSearchParams(location.search).get('q') || '';
+    run();
+    $('q').focus();
+  })
+  .catch(err => { $('count').textContent = 'Could not load the symbol list (' + err.message + ').'; $('grid').hidden = false; });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
