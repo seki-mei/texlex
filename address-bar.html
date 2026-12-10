@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>texlex: search from the address bar</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="search" type="application/opensearchdescription+xml" href="opensearch.xml" title="texlex">
+<style>
+/* same paper/ink/proof-red palette and type as index.html */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#111111,#ecebe7);--soft:light-dark(#5d5d58,#a6a59f);--panel:light-dark(#f1f0ec,#1f1f1d);--line:light-dark(#dcdbd5,#34332f);--red:light-dark(#c8102e,#ff5a6e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "STIX Two Text","Noto Serif",Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:32px max(4vw,16px) 48px}
+.back{color:var(--soft);font-size:15px}
+h1{font-size:26px;margin:18px 0 8px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:17px;margin:24px 0 6px;font-weight:600}
+p,li{margin:6px 0}
+ul{padding-left:1.2em}
+.soft{color:var(--soft);font-size:15px}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace;font-size:15px}
+kbd{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--panel)}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:6px;padding:10px 12px;margin:10px 0}
+.url code{overflow-wrap:anywhere;flex:1}
+button{font:inherit;cursor:pointer;min-height:40px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← texlex</a>
+  <h1>Search from the address bar</h1>
+  <p>Add texlex as a search engine with this URL, then type e.g. <kbd>m falsum</kbd> in the address bar.</p>
+  <div class="url"><code id="tpl"></code><button type="button" id="copy">Copy</button></div>
+  <p class="soft" id="msg" role="status"></p>
+  <h2>Firefox</h2>
+  <ul>
+    <li>Desktop: Settings → Search → Search Shortcuts → Add, or a bookmark with this URL and a keyword such as <kbd>m</kbd>.</li>
+    <li>Android: Settings → Search → Add search engine.</li>
+  </ul>
+  <h2>Keys</h2>
+  <p><kbd>↑</kbd> <kbd>↓</kbd> move through results, <kbd>Enter</kbd> copies, <kbd>Esc</kbd> clears. On a phone, tap a result to copy it.</p>
+</main>
+<script>
+const tpl = new URL('./', location).href + '?q=%s';
+document.getElementById('tpl').textContent = tpl;
+document.getElementById('copy').addEventListener('click', () =>
+  navigator.clipboard.writeText(tpl)
+    .then(() => { document.getElementById('msg').textContent = 'Copied.'; })
+    .catch(() => { document.getElementById('msg').textContent = 'Copy was blocked: select the URL instead.'; }));
+</script>
+</body>
+</html>
