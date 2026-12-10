@@ -153,7 +153,7 @@ function show() {
     <div class="ins"><span class="cmd">${esc(r.cmd)}</span><button class="copy box" id="copy" type="button">Copy</button></div>
     <p class="alts">${row.kind === 'font' ? `Font style: put the letters in braces, ${esc(r.cmd)}{R}` : `${esc(row.ch.trim() ? row.ch : ' ')} U+${row.cp.toString(16).toUpperCase().padStart(4, '0')}`}${glyphs[r.cmd] && glyphs[r.cmd][1] !== r.cmd ? ' · shown as ' + esc(glyphs[r.cmd][1]) : ''}${row.cmds.length > 1 ? ' · also ' + row.cmds.filter(c => c !== r.cmd).map(esc).join(', ') : ''}</p>
     <h2>Official names</h2><div class="tags">${tags(row.names.slice(0, 12))}</div>
-    ${llm.length ? `<h2>Other names, by field</h2><div class="tags">${llm.map(a => `<span${hit(a.name)}>${esc(a.name)} <em>${esc(a.field)}</em></span>`).join('')}</div>` : ''}
+    ${llm.length ? `<h2>Other names, by field</h2><div class="tags">${llm.map(a => `<span${hit(a.name)}>${esc(a.name)} <em>(${esc(a.field)})</em></span>`).join('')}</div>` : ''}
     ${wiki.length ? `<h2>Wikipedia and Wikidata</h2><div class="tags">${tags(wiki.slice(0, 12))}</div>${wiki.length > 12 ? `<details><summary>${wiki.length - 12} more</summary><div class="tags">${tags(wiki.slice(12))}</div></details>` : ''}` : ''}`;
   $('copy').addEventListener('click', () => copyText(r.cmd));
 }
