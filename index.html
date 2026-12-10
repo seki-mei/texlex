@@ -111,6 +111,9 @@ let idx = [], glyphs = {}, res = [], sel = 0, toastT;
 
 // glyph: pre-rendered MathJax SVG (built by glyphs.cjs, our own file), else the Unicode char
 const glyph = (cmd, ch) => glyphs[cmd]?.[0] || esc(ch.trim() ? ch : '␣');
+// a row's other commands that MathJax draws differently get their own result (\varnothing beside \emptyset);
+// look-alike synonyms (\le, \leq) stay in the detail's "also" line
+const distinct = (row, cmd) => row.cmds.filter(c => c !== cmd && glyphs[c]?.[0] !== glyphs[cmd]?.[0]);
 const fieldOf = r => r.src === 'llm' ? (r.row.llm.find(a => a.name === r.match) || {}).field : null;
 
 function toast(msg) {
@@ -131,7 +134,7 @@ function run() {
   $('intro').hidden = has;
   $('grid').hidden = !has;
   if (!has) { res = []; return; }
-  res = search(idx, q, 30);
+  res = search(idx, q, 30, distinct);
   sel = 0;
   $('count').textContent = `Table 1: ${res.length} result${res.length === 1 ? '' : 's'}.`;
   $('list').innerHTML = res.length ? res.map((r, i) => {

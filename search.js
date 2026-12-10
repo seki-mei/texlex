@@ -104,7 +104,9 @@ function scoreName(n, qc, qt, rowFields, typos) {
 // cmd = the command to insert: the matched command when the query hit a command name ("hbar" on ℏ gives
 // \hbar, not ℏ's first command \hslash), else the row's first command. Results inserting the same cmd
 // are collapsed to the best one (■ and ▪ both insert \blacksquare).
-export function search(index, query, limit = 50) {
+// distinct(row, cmd): optional, the row's other commands that look different from cmd (∅: \emptyset and
+// \varnothing); each is listed as its own result right after cmd. Without it only cmd is listed.
+export function search(index, query, limit = 50, distinct = null) {
   const q = query.trim().replace(/^\\/, '');
   const qc = compact(q), qt = words(q);
   if (!qc) return [];
@@ -125,7 +127,15 @@ export function search(index, query, limit = 50) {
         if (n.src !== match.src && n.c !== match.c && s >= 50) perKind[n.src] = Math.max(perKind[n.src] || 0, s);
       const agree = 0.05 * Object.values(perKind).reduce((a, b) => a + b, 0);
       const cmd = match.src === 'cmd' ? e.row.cmds.find(c => c.slice(1) === match.text) : e.row.cmds[0];
-      out.push({ row: e.row, cmd, score: best + agree + e.prior, match: match.text, src: match.src });
+      const score = best + agree + e.prior;
+      out.push({ row: e.row, cmd, score, match: match.text, src: match.src });
+      if (distinct) {
+        // a match on cmd's own name ("emptyset") says nothing about the others: show their best real name
+        let alt = match;
+        if (match.src === 'cmd') for (const [n, sc] of scored) if (n.src !== 'cmd' && (alt === match || sc > alt.sc)) alt = { ...n, sc };
+        distinct(e.row, cmd).forEach((c, i) =>
+          out.push({ row: e.row, cmd: c, score: score - 1e-3 * (i + 1), match: alt.text, src: alt.src }));
+      }
     }
   }
   out.sort((a, b) => b.score - a.score);
