@@ -193,10 +193,16 @@ async function copyText(t, label) {
   catch { toast('Copy was blocked: select the text instead'); return false; }
 }
 
-function run() {
+// History: home and results are two steps, so Back from results returns home and Back from home leaves.
+// The first character typed pushes the results step ({r: 1}); later keystrokes only replace its URL.
+function run(fromHistory = false) {
   const q = $('q').value;
   const has = !!q.trim();
-  history.replaceState(null, '', has ? '?q=' + encodeURIComponent(q.trim()) : location.pathname);
+  if (!fromHistory) {
+    const url = has ? '?q=' + encodeURIComponent(q.trim()) : location.pathname;
+    if (has && !history.state?.r) history.pushState({ r: 1 }, '', url);
+    else history.replaceState(history.state, '', url);
+  }
   document.body.classList.toggle('home', !has);
   $('clear').hidden = !has;
   $('intro').hidden = has;
@@ -235,9 +241,14 @@ function show() {
 
 // \today
 $('date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-$('q').addEventListener('input', run);
+$('q').addEventListener('input', () => run());
 // the tap also counts as touching the page, so focusing here opens the phone keyboard
-$('clear').addEventListener('click', () => { $('q').value = ''; run(); $('q').focus(); });
+// on the results step, clear = Back (no dead step left behind); popstate then shows home
+$('clear').addEventListener('click', () => {
+  $('q').focus();
+  if (history.state?.r) history.back(); else { $('q').value = ''; run(); }
+});
+addEventListener('popstate', () => { $('q').value = new URLSearchParams(location.search).get('q') || ''; run(true); });
 $('q').addEventListener('keydown', e => {
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && res.length) {
     e.preventDefault();
@@ -268,6 +279,8 @@ addEventListener('online', () => { $('off').textContent = ''; });
 // address-bar search) is shown at once; anything typed meanwhile is kept.
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 $('q').value = new URLSearchParams(location.search).get('q') || '';
+// opened with ?q= (address-bar search): this entry is already the results step, Back leaves the app
+if ($('q').value.trim()) history.replaceState({ r: 1 }, '', location.href);
 getJSON('./mathsym.json')
   .then(rows => {
     idx = buildIndex(rows);
